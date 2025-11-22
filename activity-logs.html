@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/UMak_Logo_Registered.png">
+    <title>Activity Logs - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles/login.css">
+    <link rel="stylesheet" href="styles/setup.css">
+    <link rel="stylesheet" href="styles/activity-logs.css">
+    <style>
+            background: linear-gradient(135deg, rgba(26, 26, 36, 0.95) 0%, rgba(31, 31, 46, 0.95) 100%) !important;
+            border: 1px solid rgba(60, 60, 80, 0.4) !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Disable hover effects on cards */
+        .admin-card:hover {
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+        }
+
+            background: linear-gradient(135deg, rgba(26, 26, 36, 0.95) 0%, rgba(31, 31, 46, 0.95) 100%) !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+            transform: none !important;
+        }
+
+        /* Light mode form styling */
+        label {
+            color: #334155;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            outline: none;
+        }
+
+        .setup-btn {
+            background: transparent !important;
+            color: #8b5cf6 !important;
+            border: 2px solid #8b5cf6 !important;
+            transition: all 0.2s ease;
+        }
+
+        .setup-btn::before {
+            display: none !important;
+        }
+
+        .setup-btn:hover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+            color: white !important;
+            border-color: #8b5cf6 !important;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+        button[onclick="clearSearch()"] {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        button[onclick="clearSearch()"]:hover {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+
+            color: #f3f4f6 !important;
+        }
+
+            background: #1a1a24 !important;
+            border-color: #2d2d3a !important;
+            color: #f3f4f6 !important;
+        }
+
+            color: #9ca3af !important;
+        }
+
+            border-color: #a78bfa !important;
+            background: #1f1f2e !important;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15) !important;
+        }
+
+            background: #1a1a24 !important;
+            color: #f3f4f6 !important;
+        }
+
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+            color: white !important;
+            border-color: #8b5cf6 !important;
+        }
+
+            background: linear-gradient(135deg, #9d6dff 0%, #8b5cf6 100%) !important;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45) !important;
+        }
+
+            background: rgba(75, 85, 99, 0.5) !important;
+            color: #f3f4f6 !important;
+        }
+
+            background: rgba(107, 114, 128, 0.7) !important;
+        }
+    </style>
+</head>
+
+<body class="text-slate-900 min-h-screen flex flex-col relative setup-body-bg" data-page="activity-logs">
+    <!-- Visual Effects -->
+    <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
+    <div id="library-background" class="library-background" aria-hidden="true"></div>
+    <div id="paper-background" class="paper-background" aria-hidden="true"></div>
+
+
+    <div class="admin-layout-container">
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="images/UMak_Logo_Registered.png" alt="University of Makati Logo" class="sidebar-logo" />
+                <h1 class="sidebar-title">Admin Dashboard</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="setup.html" class="admin-nav-link" aria-label="Admin Dashboard"><i data-lucide="settings"
+                        class="admin-nav-icon"></i><span class="admin-nav-text">Dashboard</span></a>
+                <a href="user-management.html" class="admin-nav-link" aria-label="User Management"><i
+                        data-lucide="users" class="admin-nav-icon"></i><span class="admin-nav-text">Users</span></a>
+                <a href="rfid-management.html" class="admin-nav-link" aria-label="RFID Management"><i
+                        data-lucide="contact" class="admin-nav-icon"></i><span class="admin-nav-text">Devices</span></a>
+                <a href="student-reports.html" class="admin-nav-link" aria-label="Student Reports"><i
+                        data-lucide="book-open-check" class="admin-nav-icon"></i><span
+                        class="admin-nav-text">Reports</span></a>
+                <a href="activity-logs.html" class="admin-nav-link active" aria-label="Activity Logs"><i
+                        data-lucide="list" class="admin-nav-icon"></i><span class="admin-nav-text">Activity</span></a>
+                <a href="lcd-messages.html" class="admin-nav-link" aria-label="LCD Messages"><i data-lucide="tv"
+                        class="admin-nav-icon"></i><span class="admin-nav-text">LCD Messages</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" onclick="logout(); return false;" class="admin-nav-link logout-item" aria-label="Logout"><i
+                        data-lucide="log-out" class="admin-nav-icon"></i><span class="admin-nav-text">Logout</span></a>
+            </div>
+        </aside>
+        <main class="admin-main-content">
+            <header class="admin-top-nav">
+                <div class="top-nav-left">
+                    <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle sidebar"
+                        aria-expanded="false" aria-controls="adminSidebar"><i data-lucide="menu"
+                            class="w-5 h-5"></i></button>
+                    <h1 class="page-title">Activity Logs</h1>
+                </div>
+                <div class="top-nav-right">
+                    <div class="top-nav-profile">
+                        <div class="profile-avatar">A</div>
+                    </div>
+                </div>
+            </header>
+            <div class="admin-content-grid">
+
+                <!--Advanced Search -->
+                <section class="admin-card card-fadein advanced-search-container activity-full-width bg-white">
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h2 class="text-lg font-semibold text-gray-900">Advanced Search</h2>
+                            <p class="text-sm text-gray-600">Filter activity logs by multiple criteria</p>
+                        </div>
+
+                        <form id="searchForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                            onsubmit="event.preventDefault(); performSearch();">
+
+                            <div class="space-y-2">
+                                <label for="searchUserName" class="block text-sm font-medium text-gray-700">User Name</label>
+                                <input type="text" id="searchUserName"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300"
+                                    placeholder="e.g., Carlos Alivarvar">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchEvent" class="block text-sm font-medium text-gray-700">Event Type</label>
+                                <select id="searchEvent"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300">
+                                    <option value="">All Events</option>
+                                    <option value="login">Login</option>
+                                    <option value="logout">Logout</option>
+                                    <option value="noise">Noise</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchSeat" class="block text-sm font-medium text-gray-700">Seat Number</label>
+                                <input type="number" id="searchSeat" min="1" max="8"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300"
+                                    placeholder="e.g., 1, 2, 3...">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchDateFrom" class="block text-sm font-medium text-gray-700">From Date</label>
+                                <input type="date" id="searchDateFrom"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchDateTo" class="block text-sm font-medium text-gray-700">To Date</label>
+                                <input type="date" id="searchDateTo"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchRfid" class="block text-sm font-medium text-gray-700">Device ID</label>
+                                <input type="text" id="searchRfid"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300"
+                                    placeholder="e.g., 93B12CDA">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchNoiseMin" class="block text-sm font-medium text-gray-700">Min Noise (dB)</label>
+                                <input type="number" id="searchNoiseMin" min="0" max="100"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300"
+                                    placeholder="0">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="searchNoiseMax" class="block text-sm font-medium text-gray-700">Max Noise (dB)</label>
+                                <input type="number" id="searchNoiseMax" min="0" max="100"
+                                    class="w-full px-3 py-2 rounded-lg border border-gray-300"
+                                    placeholder="100">
+                            </div>
+
+                            <div class="lg:col-span-3 flex justify-end gap-3 pt-4">
+                                <button type="button" onclick="clearSearch()"
+                                    class="px-6 py-2 rounded-lg bg-gray-100 hover:bg-gray-200">
+                                    Clear
+                                </button>
+                                <button type="submit"
+                                    class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors">
+                                    Search
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Logs -->
+                <section class="admin-card card-fadein logs-events-container activity-full-width">
+                    <div class="admin-card-header flex items-center justify-between">
+                        <h2 class="text-lg font-semibold setup-title-color">Login/Logout Events</h2>
+                        <div class="flex items-center gap-3">
+                            <div id="searchInfo" class="text-sm text-slate-600 hidden"></div>
+                            <button id="deleteAllLogsBtn" onclick="deleteAllLogs()" class="px-4 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 shadow-sm transition-colors duration-200 flex items-center gap-2">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                <span class="text-sm font-medium">Delete All Logs</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="logData" class="log-data-container">Loading events...</div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="scripts/login-ui.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="scripts/activity-logs.js"></script>
+</body>
+
+</html>
